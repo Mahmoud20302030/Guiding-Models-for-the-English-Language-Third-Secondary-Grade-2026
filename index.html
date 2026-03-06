@@ -1,0 +1,720 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Mastery Exam - 3rd Secondary 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary: #9013FE;
+            --bg-color: #0f172a;
+            --text-light: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-color), #1e1b4b);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Container */
+        .app-container {
+            width: 95%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --------------------------------------
+           NEW 3D ADVERTISING HEADER STYLES
+           -------------------------------------- */
+        .school-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(252, 211, 77, 0.5);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(252, 211, 77, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ar-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ffffff;
+            /* 3D Text Effect */
+            text-shadow: 
+                0 1px 0 #ccc, 
+                0 2px 0 #c9c9c9, 
+                0 3px 0 #bbb, 
+                0 4px 0 #b9b9b9, 
+                0 5px 0 #aaa, 
+                0 6px 1px rgba(0,0,0,.1), 
+                0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 
+                0 3px 5px rgba(0,0,0,.2), 
+                0 5px 10px rgba(0,0,0,.25), 
+                0 10px 10px rgba(0,0,0,.2), 
+                0 20px 20px rgba(0,0,0,.15);
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .en-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fcd34d;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle-ar {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #ff8a00;
+            text-shadow: 2px 2px 0px #c2410c, 4px 4px 5px rgba(0,0,0,0.5);
+            margin-bottom: 5px;
+        }
+
+        .subtitle-en {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffedd5;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .supervision-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #34d399;
+            box-shadow: 0 0 15px rgba(52, 211, 153, 0.2);
+        }
+
+        .supervision-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #a78bfa;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .teachers-names {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #10b981;
+            /* 3D Extrusion for names */
+            text-shadow: 
+                1px 1px 0px #047857, 
+                2px 2px 0px #047857, 
+                3px 3px 0px #047857, 
+                4px 4px 10px rgba(0,0,0,0.6);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .teachers-names-en {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #6ee7b7;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .sponsorship {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #60a5fa;
+            line-height: 1.6;
+            text-shadow: 2px 2px 0px #1d4ed8, 3px 3px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --------------------------------------
+           EXAM STYLES
+           -------------------------------------- */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), #ff8a00);
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+            box-shadow: 0 0 10px rgba(144, 19, 254, 0.8);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--glass-border);
+            padding-bottom: 10px;
+            color: #fcd34d;
+        }
+
+        .passage-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 5px solid var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            display: none;
+            max-height: 250px;
+            overflow-y: auto;
+            direction: ltr;
+            text-align: left;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .question-number {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ff8a00;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .question-text.rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid var(--glass-border);
+            padding: 18px 20px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            direction: ltr;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        
+        .option-btn.rtl {
+            text-align: right;
+            direction: rtl;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            border-color: var(--primary);
+        }
+
+        .option-btn.correct-ans {
+            background: rgba(34, 197, 94, 0.4);
+            border-color: var(--correct);
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+        }
+
+        .option-btn.wrong-ans {
+            background: rgba(239, 68, 68, 0.4);
+            border-color: var(--incorrect);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+
+        .feedback-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            font-size: 1.4rem;
+            font-weight: 900;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .feedback-box.success {
+            background: rgba(34, 197, 94, 0.25);
+            border: 2px solid var(--correct);
+            color: #bbf7d0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .feedback-box.error {
+            background: rgba(239, 68, 68, 0.25);
+            border: 2px solid var(--incorrect);
+            color: #fecaca;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .essay-area {
+            display: none;
+            width: 100%;
+        }
+
+        .essay-area textarea {
+            width: 100%;
+            height: 150px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            resize: vertical;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 35px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(144, 19, 254, 0.5);
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(144, 19, 254, 0.7);
+        }
+        
+        .btn:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+            color: #94a3b8;
+        }
+
+        .result-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .result-screen h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #fcd34d;
+            text-shadow: 0 0 20px rgba(252, 211, 77, 0.5);
+        }
+
+        .result-screen p {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .custom-footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 30px 20px;
+            width: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 100%);
+            border-top: 2px solid var(--glass-border);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+        }
+
+        .footer-en {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .footer-ar {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 30px #ffcc00, 0 0 40px #ff8a00;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes glow { from { text-shadow: 0 0 10px #ffaa00, 0 0 20px #ffaa00; } to { text-shadow: 0 0 20px #ffea00, 0 0 30px #ffea00, 0 0 40px #ffea00, 0 0 50px #ff8a00; } }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .ar-title { font-size: 2.2rem; }
+            .en-title { font-size: 1.2rem; }
+            .subtitle-ar { font-size: 1.8rem; }
+            .teachers-names { font-size: 1.8rem; }
+            .btn { font-size: 1.2rem; padding: 12px 25px; }
+            .question-text { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="quizApp">
+        
+        <div class="school-header" id="school-header">
+            <div class="ar-title">مدرسة محمد هاشم النقيب الثانوية المشتركة</div>
+            <div class="en-title">Mohamed Hashem El-Naqeeb Joint Secondary School</div>
+            
+            <div class="subtitle-ar">النماذج الاسترشادية للغة الإنجليزية للصف الثالث الثانوي ٢٠٢٦</div>
+            <div class="subtitle-en">Guiding Models for English Language - 3rd Secondary 2026</div>
+
+            <div class="supervision-box">
+                <div class="supervision-title">
+                    تحت إشراف معلمي اللغة الإنجليزية<br>
+                    <span style="font-size: 1.2rem; color:#d8b4fe;">Under the supervision of English Teachers</span>
+                </div>
+                <div class="teachers-names">أ/ شعبان - أ/ مجدى - أ/ العسيوى</div>
+                <div class="teachers-names-en">Mr. Shaban - Mr. Magdy - Mr. El-Esewy</div>
+                
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 15px 0;">
+                
+                <div class="sponsorship">
+                    برعاية توجيه اللغة الإنجليزية بإدارة ميت غمر التعليمية<br>
+                    <span style="font-size: 1.2rem; color:#93c5fd; text-shadow: 1px 1px 2px #000;">Sponsored by the English Language Directorship of Mit Ghamr Educational Administration</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header" id="header-section">
+            <h1>Practice Test 1 - Interactive Application</h1>
+        </div>
+
+        <div id="quiz-section">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="stats">
+                <span id="scoreDisplay">إجمالي النقاط: 0</span>
+                <span id="qCountDisplay">السؤال 1 / 42</span>
+            </div>
+
+            <div class="passage-box" id="passageBox"></div>
+
+            <div class="question-number" id="qNumber">Question 1</div>
+            <div class="question-text" id="qText">Loading...</div>
+
+            <div class="options-grid" id="optionsGrid">
+                </div>
+
+            <div class="essay-area" id="essayArea">
+                <textarea placeholder="اكتب إجابتك المقالية هنا لتقييم نفسك..."></textarea>
+                <button class="btn" style="width: 100%; background: linear-gradient(45deg, #10b981, #059669);" onclick="showEssayModel()">إظهار الإجابة النموذجية (التركة)</button>
+            </div>
+
+            <div class="feedback-box" id="feedbackBox"></div>
+
+            <div class="controls">
+                <div></div> <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي ❯</button>
+            </div>
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+            <h2>🎉 اكتمل الاختبار بنجاح! 🎉</h2>
+            <p id="finalScoreText"></p>
+            <p style="color: #6ee7b7;">لقد أظهرت مستوى رائعاً في التحدي والمثابرة. استمر في التدريب!</p>
+            <button class="btn" onclick="location.reload()" style="margin-top: 20px;">إعادة الاختبار التفاعلي</button>
+        </div>
+    </div>
+
+    <div class="custom-footer">
+        <div class="footer-en">All Rights Reserved ®© Design & Programming by Mahmoud Mohamed</div>
+        <div class="footer-ar">ولاتنسونا من خالص دعائكم بظهر الغيب</div>
+    </div>
+
+    <script>
+        const passage1 = "A few years ago, while I was on holiday in Sinai near Saint Catherine, I stopped for the night in a small desert village... (The story of the mysterious old man Mahmoud who could read the past and future).";
+        const passage2 = "In recent decades, the world has faced serious environmental challenges such as climate change... Renewable energy comes from natural sources like sunlight, wind, water. (Discussing solar, wind, hydropower, and geothermal energy).";
+
+        const questionsData = [
+            // Vocab
+            { type: "mcq", q: "Educational projects often support ............. groups who lack equal opportunities.", options: ["popular", "central", "powerful", "marginalized"], correct: 3, trick: "💡 التركة: كلمة lack equal opportunities (يفتقدون تكافؤ الفرص) تدل دائماً على الفئات المُهمشة (marginalized)." },
+            { type: "mcq", q: "Don't ........ the difficulty of this exam; it's very challenging.", options: ["understand", "underline", "underestimate", "undertake"], correct: 2, trick: "💡 التركة: الجملة تقول it's very challenging (صعب جداً) لذلك يجب ألا تستخف أو تقلل من شأنه (underestimate)." },
+            { type: "mcq", q: "The sky was ............ so we could not see the sun.", options: ["overcast", "bright", "sunny", "vague"], correct: 0, trick: "💡 التركة: عدم القدرة على رؤية الشمس يعني أن السماء ملبدة بالغيوم (overcast)." },
+            { type: "mcq", q: "The baby began to ........ loudly when it was hungry.", options: ["whisper", "moan", "laugh", "clap"], correct: 1, trick: "💡 التركة: الطفل الجائع يصدر صوتاً مزعجاً أو يئن (moan)." },
+            { type: "mcq", q: "The chicks are ........ from their eggs now.", options: ["hatching", "catching", "watching", "matching"], correct: 0, trick: "💡 التركة: الكتاكيت تخرج من البيض، والفعل المناسب للفقس هو (hatching)." },
+            { type: "mcq", q: "Cars ........ harmful gas emissions that pollute the air.", options: ["produce", "introduce", "deduce", "misuse"], correct: 0, trick: "💡 التركة: السيارات تُنتج (produce) انبعاثات غازية ضارة." },
+            { type: "mcq", q: "When we went out, it was ........ cats and dogs.", options: ["watching", "dropping", "playing", "raining"], correct: 3, trick: "💡 التركة: مصطلح (raining cats and dogs) هو Idiom يعني تمطر بغزارة شديدة." },
+            
+            // Grammar
+            { type: "mcq", q: "We ........ dinner at 8 p.m. yesterday.", options: ["have", "had had", "were having", "has"], correct: 2, trick: "💡 التركة: تحديد وقت معين في الماضي (8 p.m. yesterday) يستلزم استخدام الماضي المستمر (were having)." },
+            { type: "mcq", q: "He wants to study at ..............University of Oxford.", options: ["a", "an", "the", "no article"], correct: 2, trick: "💡 التركة: عند إضافة اسم مكان لجامعة باستخدام 'of' نستخدم أداة التعريف (the)." },
+            { type: "mcq", q: "She said, \"I am tired.\" (Choose correct reported speech)", options: ["She said that she was tired.", "She said that she is tired.", "She said she will be tired.", "She said she had been tired."], correct: 0, trick: "💡 التركة: في المباشر وغير المباشر، يُحول المضارع البسيط (am) إلى ماضي بسيط (was) طالما فعل القول ماضي." },
+            { type: "mcq", q: "We were robbed as I remembered not ........ the door.", options: ["locking", "to lock", "locked", "lock"], correct: 1, trick: "💡 التركة: remember + to + inf تعني تذكر أن يفعل الشيء. (نسي أن يقفل الباب ولم يقم بالفعل أصلاً)." },
+
+            // Passage 1
+            { type: "mcq", passage: passage1, q: "What is the central idea of the story?", options: ["The narrator's holiday was boring.", "The narrator's holiday took an unexpected turn.", "The restaurant owner prepared a meal.", "A horrible holiday."], correct: 1, trick: "💡 التركة: ظهور الرجل الغامض جعل العطلة تأخذ منعطفاً غير متوقع." },
+            { type: "mcq", passage: passage1, q: "Where did the narrator first meet the old man?", options: ["Inside his hotel room", "In the restaurant kitchen", "Outside the restaurant", "In the village market"], correct: 2, trick: "💡 التركة: التقى به خارج المطعم بجوار الطاولة الخشبية (outside the restaurant)." },
+            { type: "mcq", passage: passage1, q: "What did the restaurant owner call the old man?", options: ["A fortune-teller", "The village mysterious man", "A holy man", "A tourist guide"], correct: 1, trick: "💡 التركة: وصفه صاحب المطعم بأنه Mahmoud, the village mysterious man." },
+            { type: "mcq", passage: passage1, q: "The event that changes the narrator's opinion about the old man is when...", options: ["he offered to tell the future", "the restaurant owner returned", "he revealed the narrator's past", "the old man disappeared"], correct: 2, trick: "💡 التركة: السرد الدقيق لماضي البطل (طفولته وعائلته) هو ما صدمه وغير رأيه من الشك إلى التصديق." },
+            
+            // Passage 2
+            { type: "mcq", passage: passage2, q: "The main idea of the text is that renewable energy...", options: ["is too costly", "can replace fossil fuels in a sustainable way", "harms the environment", "is only used in Europe"], correct: 1, trick: "💡 التركة: النص يركز على أن الطاقة المتجددة هي الحل المستدام البديل للوقود الأحفوري." },
+            { type: "mcq", passage: passage2, q: "Which form of energy is produced from sunlight?", options: ["Hydropower", "Wind energy", "Solar power", "Geothermal energy"], correct: 2, trick: "💡 التركة: Solar Power هي الطاقة الشمسية المستمدة من ضوء الشمس." },
+
+            // Grammar Part 2
+            { type: "mcq", q: "\"While we watched TV, the phone rang.\" Which corrects the mistake?", options: ["While -> after", "rang -> was ringing", "While -> before", "watched -> were watching"], correct: 3, trick: "💡 التركة: قاعدة While يأتي بعدها ماضي مستمر (were watching) للتعبير عن حدث كان مستمراً وقطعه حدث آخر." },
+            { type: "mcq", q: "Which sentence shows an action interrupted by another action?", options: ["I finished my work early...", "He washed the car...", "I was cooking when the lights went out.", "I was revising as Ali was..."], correct: 2, trick: "💡 التركة: حدث مستمر (was cooking) قطعه حدث قصير في الماضي البسيط (lights went out)." },
+
+            // Translation (Arabic to English & English to Arabic)
+            { type: "mcq", isRtl: true, q: "Although artificial intelligence can write, paint... Will the future prove them right or wrong?", options: [
+                "على الرغم من أن الذكاء الاصطناعي يمكنه أن يكتب ويرسم ويؤلف الموسيقى، إلا أن كثيرًا من الناس يعتقدون أنه لن يستطيع أبدًا أن يحل محل الإبداع البشري. فهل سيثبت المستقبل أنهم على حق أم على خطأ؟",
+                "رغم أن الذكاء الاصطناعي لا يستطيع الكتابة أو الرسم... إلا أن بعض الناس يظنون أنه أفضل...",
+                "بالرغم من قدرة الذكاء الصناعى... يرى البعض انه يمكن ان يحل محل... في المستقبل.",
+                "رغم أن الذكاء الاصطناعي يمكنه... يرى بعض الناس انه من الخطا انه سيحل محل الابداع البشرى..."
+            ], correct: 0, trick: "💡 التركة: الترجمة الأولى (a) نقلت المعنى بدقة دون زيادة أو نقصان للكلمات والتعبيرات المباشرة." },
+            { type: "mcq", isRtl: false, q: "على الرغم من التقدم العلمي الهائل ، إلا أن الكون لا يزال يحتفظ بالكثير من الاسرار التي يعجز العلماء عن تفسيرها مثل مثلث برمودا والثقوب السوداء.", options: [
+                "Despite the tremendous scientific progress, the universe still holds many secrets that scientists cannot explain...",
+                "Although the huge scientific progress, the universe still holds...",
+                "Although the tremendous science progress, the universe still hold...",
+                "Despite the huge science progress, the universe still hold..."
+            ], correct: 0, trick: "💡 التركة: Despite يأتي بعدها اسم أو شبه جملة اسمية (tremendous scientific progress)، وكلمة universe مفرد تأخذ الفعل مضافاً له s في نهايته (holds)." },
+
+            // Essay Questions
+            { type: "essay", q: "Compare Edmond's hope with Fernand's jealousy. How do these two emotions lead to conflict? (Give two points)", trick: "📑 الإجابة النموذجية:\n1. Edmond’s hope for a bright future with Mercédès drives his positive actions and hard work.\n2. In contrast, Fernand’s jealousy of Edmond’s happiness makes him bitter and deceitful, leading him to frame Edmond and steal his life, which creates the core conflict of the story." },
+            { type: "essay", q: "Write a six-line body paragraph about the factors that motivate you to overcome challenges in your life.", trick: "📑 الإجابة النموذجية (نموذج استرشادي):\nOvercoming challenges in my life is primarily motivated by my desire to achieve my long-term goals and make my family proud. When I face a difficult situation, I view it as an opportunity for personal growth rather than an obstacle. My belief in continuous learning gives me the strength to persist even when things get tough. Additionally, surrounding myself with supportive friends provides me with the encouragement I need. I also remember my past successes, which boosts my self-confidence and resilience. Ultimately, it is the clear vision of a successful future that pushes me forward every single day." }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        const qNumberEl = document.getElementById('qNumber');
+        const qTextEl = document.getElementById('qText');
+        const optionsGrid = document.getElementById('optionsGrid');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const qCountDisplay = document.getElementById('qCountDisplay');
+        const passageBox = document.getElementById('passageBox');
+        const essayArea = document.getElementById('essayArea');
+
+        function initApp() {
+            loadQuestion(currentIndex);
+        }
+
+        function loadQuestion(index) {
+            answered = false;
+            nextBtn.disabled = true;
+            feedbackBox.style.display = 'none';
+            feedbackBox.className = 'feedback-box';
+            essayArea.style.display = 'none';
+            optionsGrid.style.display = 'grid';
+            optionsGrid.innerHTML = '';
+            
+            const qData = questionsData[index];
+            
+            qNumberEl.innerText = `السؤال رقم ${index + 1}`;
+            qCountDisplay.innerText = `السؤال ${index + 1} / ${questionsData.length}`;
+            progressFill.style.width = `${((index + 1) / questionsData.length) * 100}%`;
+
+            qTextEl.innerText = qData.q;
+            if(qData.isRtl) {
+                qTextEl.classList.add('rtl');
+            } else {
+                qTextEl.classList.remove('rtl');
+            }
+
+            if (qData.passage) {
+                passageBox.style.display = 'block';
+                passageBox.innerText = "📖 Reading Focus: \n" + qData.passage;
+            } else {
+                passageBox.style.display = 'none';
+            }
+
+            if (qData.type === 'mcq') {
+                qData.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    if (qData.isRtl) btn.classList.add('rtl');
+                    btn.innerText = `${String.fromCharCode(97 + i)}) ${opt}`;
+                    btn.onclick = () => selectOption(i, btn, qData);
+                    optionsGrid.appendChild(btn);
+                });
+            } else if (qData.type === 'essay') {
+                optionsGrid.style.display = 'none';
+                essayArea.style.display = 'block';
+                nextBtn.disabled = false; 
+            }
+        }
+
+        function selectOption(selectedIndex, btnEl, qData) {
+            if (answered) return;
+            answered = true;
+
+            const allBtns = document.querySelectorAll('.option-btn');
+            
+            if (selectedIndex === qData.correct) {
+                btnEl.classList.add('correct-ans');
+                score += (indexHasMorePoints(currentIndex)) ? 2 : 1;
+                scoreDisplay.innerText = `إجمالي النقاط: ${score}`;
+                showFeedback(true, "✅ إجابة صحيحة ممتازة!<br><br>" + qData.trick);
+            } else {
+                btnEl.classList.add('wrong-ans');
+                allBtns[qData.correct].classList.add('correct-ans');
+                showFeedback(false, "❌ إجابة خاطئة، لا تيأس وحاول التركيز.<br><br>" + qData.trick);
+            }
+
+            allBtns.forEach(b => b.style.pointerEvents = 'none');
+            nextBtn.disabled = false;
+        }
+
+        function indexHasMorePoints(idx) {
+            // الأسئلة المتقدمة أو القواعد تعطي درجتين حسب المواصفات
+            return (idx >= 15); 
+        }
+
+        function showFeedback(isCorrect, msg) {
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = msg;
+            if (isCorrect) {
+                feedbackBox.classList.add('success');
+            } else {
+                feedbackBox.classList.add('error');
+            }
+        }
+
+        function showEssayModel() {
+            const qData = questionsData[currentIndex];
+            showFeedback(true, qData.trick);
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questionsData.length) {
+                loadQuestion(currentIndex);
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('school-header').style.display = 'none';
+            document.getElementById('header-section').style.display = 'none';
+            
+            const resScreen = document.getElementById('resultScreen');
+            resScreen.style.display = 'block';
+            
+            document.getElementById('finalScoreText').innerText = `🏆 لقد حصدت ${score} نقطة في هذا التقييم المتقدم.`;
+            
+            fireConfetti();
+        }
+
+        function fireConfetti() {
+            var duration = 4 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 7,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#4facfe', '#10b981', '#fcd34d']
+                });
+                confetti({
+                    particleCount: 7,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#4facfe', '#10b981', '#fcd34d']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // بدء تشغيل التطبيق
+        initApp();
+    </script>
+</body>
+</html>
